@@ -1669,5 +1669,6 @@ global.reconnectSocket = () => {
 }
 window.__amorex = global;
 window.__protocol = protocol;
+window.__incoming = incoming;
 
 export { socketInit, resync, gui, leaderboard, minimap, moveCompensation, lag, getNow, clockDiff, serverStart }
