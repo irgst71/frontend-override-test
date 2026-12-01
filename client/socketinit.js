@@ -1255,7 +1255,7 @@ let incoming = async function(message, socket) {
                 global.player.animX.add(m[1]);
                 global.player.animY.add(m[2]);
                 // Fov stuff
-                global.player.view = window.__amorex.FOV;
+                global.player.view = window.__amorex.FOV || camfov;
                 global.player.animv.add(global.player.view);
                 if (isNaN(global.player.renderv) || global.player.renderv === 0) {
                     global.player.renderv = defaultFov;
