@@ -1,542 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-        <meta name="description" content="Dominate the arena and evolve by shooting players and shapes with unique rarities! take down unique powerful bosses, and become the biggest tank in Amorex.">
-        <meta name="robots" content="index, follow">
-        <meta property="og:image" content="/favicon/icon.png">
-        <meta property="og:image:width" content="54">
-        <meta property="og:image:height" content="54">
-        <title>Amorex</title>
-        <link rel="stylesheet" href="./font.css">
-        <link rel="stylesheet" href="./style.css?v=0.1">
-        <link rel="apple-touch-icon" type="image/png" sizes="60x60" href="/favicon/icon.png">
-        <link rel="apple-touch-icon" type="image/png" sizes="120x120" href="/favicon/icon.png">
-        <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="64x64" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="96x96" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="128x128" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="192x192" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="256x256" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="512x512" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon/icon.png">
-        <link rel="icon" type="image/png" sizes="2048x2048" href="/favicon/icon.png">
-        <link rel="icon" type="image/svg+xml" sizes="400x400" href="/favicon/icon.png">
-        <link rel="manifest" href="/favicon/manifest.json">
-        <meta name="theme-color" content="#5c1db3">
-        <meta name="application-name" content="Amorex">
-        <meta name="msapplication-TileColor" content="#5c1db3">
-    </head>
-    <body oncontextmenu="return false" id="mainBody">
-        <div id="gameAreaWrapper" style="display: none;">
-            <canvas id="gameCanvas" tabindex="1"></canvas>
-            <canvas id="gameCanvas-background" tabindex="2"></canvas>
-            <canvas id="gameCanvas-gameplay" tabindex="3"></canvas>
-            <canvas id="gameCanvas-gui" tabindex="4"></canvas>
-        </div>
-        <div class="mainWrapper">
-            <div id="startMenuWrapper">
-                <div id="menuTabs" class="menuTabs" style="text-align: center;">
-                    <a href="https://discord.gg/BSxTFgXKYV" target="_blank" class="floatingDiscordBtn" title="Join our Discord!">
-            <img src="img/discord.svg" alt="Discord">
-                    </a>
-<button id="account-btn">Account</button>
-                </div>
-                <div class="startMenu">
-                    <div style="display:none;"class="startMenuHolder linkHolder">
-                        <div class="bannerHolder">
-                            <a id="banner-fallback" class="banner-fallback" href="https://example.com">
-                                <img src="img/ads/example_menu_ad.png" alt="Placeholder banner" width="336" height="280">
-                            </a>
-                        </div>
-                        <div class="bottomHolder">
-                            <a style="width: 40px; background: #7289da;" href="https://discord.gg/">
-                                <img src="img/discord.svg" alt="Discord" width="24" height="24">
-                            </a>
-                            <a style="width: 40px; background: #282038;" href="https://stt.gg/">
-                                <img src="img/stoat.svg" alt="Stoat" width="24" height="24">
-                            </a>
-                            <a style="width: 40px; background: #f71701;" href="https://www.youtube.com">
-                                <img src="img/youtube.svg" alt="YouTube" width="24" height="24">
-                            </a>
-                            <a style=" width: 204px; background: #00b0e0;" href="https://github.com">
-                                <img src="img/source.svg" alt="Source Code" width="24" height="24">
-                                <span class="text">dont even try</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="startMenuHolder mainHolder">
-                        <div class="sliderHolder">
-                            <div class="slider startMenuSlidingContent">
-                                <div class="header">
-                                    <a href="/" class="icon" tabindex="-1">
-                                        <img src="/favicon/icon.png" alt="img">
-                                    </a>
-                                    <h1>AMURIX</h1>
-                                </div>
-                                <div>
-                                    <div class="horizontalSelector" id="serverFilterRegion" style="display: none;"></div>
-                                    <div class="horizontalSelector" id="serverFilterMode" style="display: none;"></div>
-                                </div>
-                                <div class="serverSelector shadowScroll">
-                                    <table>
-                                        <tbody id="serverSelector"/>
-                                    </table>
-                                </div>
-                                <input type="text" autofocus tabindex="1" spellcheck="false" placeholder="This is the adventure of..." id="optName" maxlength="26">
-                            </div>
-                          <!--  <div class="slider" id="startMenuSlidingTrigger">
-                                <h3><span id="viewOptionText">view options</span>&nbsp;&nbsp;<i class="arrow" id="optionArrow" style="transform: rotate(-45deg);"></i></h3>
-                            </div>-->
-                            <div class="slider startMenuSlidingContent">
-                                <div class="horizontalSelector" id="optionMenuTabs">
-                                    <span class="active">Appearance</span>
-                                    <span>Options</span>
-                                    <span style="display:none;"class="mobile-hide">Controls</span>
-                                    <span style="display:none;">Links</span>
-                                    <span style="display:none;">Addons</span>
-                                </div>
-                                <div id="tabAppearance" class="shadowScroll" style="height: 88.5%;">
-                                    <div class="optionsHeader">Customization</div>
-                                    <select id="optColors" tabindex="-1" onchange="document.getElementById('optCustom').style.display = this.value === 'custom' ? 'block' : 'none'" onfocus="document.getElementById('optCustom').style.display = this.value === 'custom' ? 'block' : 'none'">
-                                        <option value="amorex">Light Theme</option>
-                                        <option value="dark">Dark Theme (Default)</option>
-                                    </select>
-                                    <select id="optMobile" tabindex="-1">
-                                        <option value="mobile">Mobile</option>
-                                        <option value="mobileWithBigJoysticks">Big Joysticks</option>
-                                        <option value="desktop">Desktop</option>
-                                    </select>
-                                    <select id="optBorders" tabindex="-1">
-                                        <option value="normal">Normal</option>
-                                        <option value="neon">Neon Mode</option>
-                                    </select>
-                                    <input style="display: none;" placeholder="Insert Custom Theme" id="optCustom" />
-                                    <table>
-                                        <tr style="display: none;">
-                                            <td><div><label class="container"><input id="optColoredNest" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Colored Nest</label></div></td>
-                                            <td><div><label class="container"><input id="optSharpEdges" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Sharp Edges</label></div></td>
-                                        </tr>
-                                        <tr>
-                                            <td><div><label class="container"><input id="optNoGrid" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Hide Grid</label></div></td>
-                                            <td><div><label class="container"><input id="optPredictive" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Disable Prediction</label></div></td>                                        </tr>
-                                       <tr>
-                                        <td><div><label class="container"><input id="coloredHealthbars" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Colored Health</label></div></td>
-                                            <td><div><label class="container"><input id="optCurvyTraps" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Curved Polygons</label></div></td>
-                                        </tr>
-                                        <tr style="display: none;">
-                                            <td><div><label class="container"><input id="separatedHealthbars" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Separate Shield Bar</label></div></td>                                                                                   <td><div><label class="container"><input id="optPointy" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Sharp Traps</label></div></td>
-                                        
-                                        </tr>
-                                        <tr style="display: none;">
-                                        <td><div><label class="container"><input id="optHexaGrid" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Hexagonal Grid</label></div></td>                                 
-                                        
-                                        </tr>
-                      <!--                  <tr>
-                                            <td><div><label class="container"><input id="optHexaGrid" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span> Hexagonal Grid</label></div></td>
-                                            <td><div></div></td>
-                                        </tr> -->
-                                    </table>
-                                    <div class="optionsHeader">Interface</div>
-                                    <select id="optUiScale" tabindex="-1">
-                                        <option value="auto">Auto UI</option>
-                                        <option value="small">Small</option>
-                                        <option value="normal">Normal ( UI Scale )</option>
-                                        <option value="large">Large</option>
-                                        <option value="mobile">Mobile</option>
-                                    </select>
-                                    <table>
-                                        <tr>
-                                            <td><div><label class="container"><input id="optRenderGui" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Enable GUI</label></div></td>
-                                            <td><div><label class="container"><input id="optRenderLeaderboard" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Leaderboard</label></div></td>
-                                        </tr>
-                                        <tr>
-                                            <td><div><label class="container"><input id="optRenderNames" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Player Names</label></div></td>
-                                            <td><div><label class="container"><input id="optRenderHealth" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Health Bars</label></div></td>
-                                        </tr>
-                                        <tr>
-                                            <td><div><label class="container"><input id="optRenderScores" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Player Scores</label></div></td>
-                                            <td><div><label class="container"><input id="optReducedInfo" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Reduced Info Bar</label></div></td>
-                                        </tr>
-                                        <tr style="display:none">
-                                            <td><div><label class="container"><input id="optRenderPlayerBars" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Player Bars</label></div></td>
-                                            <td><div><label class="container"><input id="optRenderUpgrades" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Upgrades</label></div></td>
-                                        </tr>
-                                        <tr style="display:none">
-                                            <td><div><label class="container"><input id="optRenderKillbar" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Kill Bar</label></div></td>
-                                            <td><div><label class="container"><input id="optRenderMinimap" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Minimap</label></div></td>
-                                        </tr>
-                                        <tr class="mobileRow">
-                                            <td><div><label class="container"><input id="showCrosshair" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Crosshair</label></div></td>
-                                            <td><div><label class="container"><input id="showJoystick" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Joystick</label></div></td>
-                                        </tr>
-                                        <tr style="display:none;">                                       
-                                            <td><div><label class="container"><input id="optAllowIngameOptions" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Ingame Option Menu</label></div></td>
-                                            <td><div><label class="container"><input id="optCenterMinimap" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Centered Minimap</label></div></td>
-                                        </tr>
-                                        <tr style="display:none;">
-                                            <td><div><label class="container"><input id="optOldUiStyle" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Classic UI Style</label></div></td>
-                                        </tr>
-                                    </table>
-                                    <div class="optionsHeader" style="display:none">Mobile</div>
-                                    <table>
-                                        <tr class="mobileRow">
-                                            <td><div><label class="container"><input id="unlimitedMenuHeight" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Uncapped Height</label></div></td>
-                                        </tr>
-                                    </table>
-                                </div>
-                                <div id="tabOptions" class="shadowScroll" style="height: 88.5%;">
-                                    <div class="optionsHeader">Graphics</div>
-                                    <select id="optCanvas" style="display:none" tabindex="-1">
-                                        <option value="auto">Auto (Recommended)</option>
-                                        <option value="high">High</option>
-                                        <option value="mid">Medium</option>
-                                        <option value="low">Low</option>
-                                        <option value="canvas">High (Canvas2d)</option>
-                                        <option value="software">High (Software)</option>
-                                    </select>
-                                    <table>
-                                        <tr>
-                                            <td><div><label class="container"><input id="optInterpolation" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Interpolation</label></div></td>
-                                            <td><div><label class="container"><input id="optLowResolution" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Low Resolution</label></div></td>
-                                        </tr>
-                                        <tr>
-                                            <td><div><label class="container"><input id="smoothCamera" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Smooth Camera</label></div></td>
-                                            <td><div><label class="container"><input id="optFancy" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Fancy Animations</label></div></td>
-                                        </tr>
-                                        <tr style="display:none;">
-                                            <td><div><label class="container"><input id="optLerpAnim" tabindex="-1" title="Smoothing animation" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Smooth Animations</label></div></td>                                       
-                                            <td><div><label class="container"><input id="optSlowerFOV" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Slow FOV Animation</label></div></td>
-                                        </tr>
-                                       <tr>
-                                            <td><div><label class="container"><input id="optOptimizeMode" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Optimize Mode</label></div></td>                                       
-                                            <td><div><label class="container"><input id="optFullHD" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark"></span>Full HD</label></div></td>
-                                        </tr>
-                                    </table>
-                                    <div class="optionsHeader" style="display:none">Miscellaneous</div>
-                                    <select id="optNames" style="display:none" tabindex="-1">
-                                        <option value="none">No Chat Filter</option>
-                                        <option value="offense">Filter Offensive Words</option>
-                                        <option value="swear">Filter Swears</option>
-                                        <option value="brainrot">Filter Brainrot Words</option>
-                                    </select>
-                                    <table>
-                                        <tr style="display:none;">
-                                            <td><div><label class="container"><input id="autoLevelUp" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Auto-Level Up</label></div></td>
-                                            <td><div><label class="container"><input id="optIncognitoMode" tabindex="-1" class="checkbox" type="checkbox"><span class="checkmark" checked></span>Incognito Mode</label></div></td>
-                                        </tr>
-                                    </table>
-                                    <input type="text" class="conceal" tabindex="3" placeholder="Claim code" id="playerKeyInput" maxlength="64"/>
-                                </div>
-                                <div id="tabControls">
-                                    <div class="horizontalSelector" id="controlsMenuTabs">
-                                        <span class="active">All Controls</span>
-                                        <span style="display:none">Sandbox</span>
-                                    </div>
-                                    <div id="controlSettingsScollbar" class="shadowScroll" style="height: 214px;">
-                                        <div id="tabGameplay">
-                                            <div class="controlTable optionsHeader" style="margin: 0px 0 3px;"> Click to customize <i id="resetControls" class="reset resetControls" title="Reset controls"></i>
-                                            </div>
-                                            <table class="controlTable" id="controlSettings">
-                                                <tbody>
-                                                    <tr>
-                                                        <td><div></div></td>
-                                                        <td><div><b data-key="KEY_UP">W</b><span> - </span>Up</div></td>
-                                                        <td><div></div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_LEFT">A</b><span> - </span>Left</div></td>
-                                                        <td><div><b data-key="KEY_DOWN">S</b><span> - </span>Down</div></td>
-                                                        <td><div><b data-key="KEY_RIGHT">D</b><span> - </span>Right</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_AUTO_FIRE">E</b><span> - </span>Auto fire</div></td>
-                                                        <td><div><b data-key="KEY_AUTO_SPIN">C</b><span> - </span>Auto Spin</div></td>
-                                                        <td><div><b data-key="KEY_OVERRIDE">R</b><span> - </span>Passive mode</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_LEVEL_UP">N</b><span> - </span>Level up</div></td>
-                                                        <td><div><b data-key="KEY_REVERSE_TANK">V</b><span> - </span>Reverse tank</div></td>
-                                                        <td><div><b data-key="KEY_REVERSE_MOUSE">B</b><span> - </span>Reverse mouse</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_SCREENSHOT">Q</b><span> - </span>Screenshot</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_MAX">M</b><span> - </span>Maximize stat</div></td>
-                                                        <td><div><b data-key="KEY_CLASS_TREE">T</b><span> - </span>Upgrade tree</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_RECORD">Z</b><span> - </span>Record video</div></td>
-                                                        <td><div><b data-key="KEY_SUICIDE">O</b><span> - </span>Self kill</div></td>
-                                                        <td><div><b data-key="KEY_PING">L</b><span> - </span>Debug mode</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_SPIN_LOCK">G</b><span> - </span>Spin lock</div></td>
-                                                        <td><div><b data-key="KEY_ABILITY">F</b><span> - </span>Action</div></td>
-                                                        <td><div><b data-key="KEY_SPECIAL">`</b><span> - </span>Special</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div></div></td>
-                                                        <td><div><b data-key="KEY_AUTO_ALT">X</b><span> - </span>Auto-alt</div></td>
-                                                        <td><div></div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_UPGRADE_1">Y</b><span> - </span>upgrade 1</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_2">U</b><span> - </span>upgrade 2</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_3">I</b><span> - </span>upgrade 3</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_UPGRADE_4">H</b><span> - </span>upgrade 4</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_5">J</b><span> - </span>upgrade 5</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_6">K</b><span> - </span>upgrade 6</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_UPGRADE_7"></b><span> - </span>upgrade 7</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_8"></b><span> - </span>upgrade 8</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_9"></b><span> - </span>upgrade 9</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_UPGRADE_10"></b><span> - </span>upgrade 10</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_11"></b><span> - </span>upgrade 11</div></td>
-                                                        <td><div><b data-key="KEY_UPGRADE_12"></b><span> - </span>upgrade 12</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_SKILL_1">1</b><span> - </span>skill 1</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_2">2</b><span> - </span>skill 2</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_3">3</b><span> - </span>skill 3</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_SKILL_5">4</b><span> - </span>skill 4</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_6">5</b><span> - </span>skill 5</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_7">6</b><span> - </span>skill 6</div></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td><div><b data-key="KEY_SKILL_8">7</b><span> - </span>skill 7</div></td>
-                                                        <td><div><b data-key="KEY_SKILL_9">8</b><span> - </span>skill 8</div></td>
-                                                        <td style="display:none;"><div><b data-key="KEY_SKILL_4">9</b><span> - </span>skill 9</div></td>
-                                                    </tr>
-                                                    <tr style="display:none;">
-                                                        <td><div></div></td>
-                                                        <td><div><b data-key="KEY_SKILL_10">0</b><span> - </span>skill 10</div></td>
-                                                        <td><div></div></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div id="tabSandbox">
-                                            <div class="horizontalSelector" id="sandboxControlsMenuTabs">
-                                                <span class="active">Main</span>
-                                                <span>Skill</span>
-                                                <span>Attribute</span>
-                                            </div>
-                                            <div id="tabSandboxMain" style="display:none">
-                                                <div class="controlTable optionsHeader" style="margin: 0px 0 3px;"> All Controls <i id="resetSandboxControls" class="reset resetControls" title="Reset controls"></i>
-                                                </div>
-                                                <table class="controlTable" id="sandboxControlSettings">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><div></div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_HELP">/</b><span> - </span>help menu</div></td>
-                                                            <td><div></div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_PRESET_1">1</b><span> - </span>spectator</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_PRESET_2">2</b><span> - </span>token tank</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_PRESET_3">3</b><span> - </span>healer</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_BASIC">Q</b><span> - </span>default tank</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_TELEPORT">E</b><span> - </span>teleport</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_KILL">K</b><span> - </span>kill</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_WHIRLPOOL">W</b><span> - </span>whirlpool</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_DRAG">D</b><span> - </span>drag</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_COLOR">C</b><span> - </span>color</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_WALL">X</b><span> - </span>create wall</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_WALL_TYPE">Z</b><span> - </span>wall type</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_VANISH">V</b><span> - </span>vanish</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_INVINCIBLE">I</b><span> - </span>invincible</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_TEAM">T</b><span> - </span>team</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_TEAM_INVITE">Y</b><span> - </span>team invite</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_HEAL">H</b><span> - </span>heal</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL">S</b><span> - </span>skill</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_DATA">G</b><span> - </span>get data</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_LEVEL_UP">N</b><span> - </span>inf. level up</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_POLICE">P</b><span> - </span>police</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_BLAST">B</b><span> - </span>blast</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_ZOOM_OUT">-</b><span> - </span>zoom out</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ZOOM_IN">=</b><span> - </span>zoom in</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ZOOM_CLEAR">0</b><span> - </span>clear zoom</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_SMALLER">,</b><span> - </span>smaller</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_BIGGER">.</b><span> - </span>bigger</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_BAN">O</b><span> - </span>ban</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_PROMOTE">;</b><span> - </span>promote user</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_DEMOTE">'</b><span> - </span>demote user</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE">A</b><span> - </span>attribute</div></td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <div id="tabSandboxSkill">
-                                                <div class="controlTable optionsHeader" style="margin: 0px 0 3px;"> All Controls <i id="resetSandboxSkillControls" class="reset resetControls" title="Reset controls"></i>
-                                                </div>
-                                                <table class="controlTable" id="sandboxSkillControlSettings">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_ADD">F</b><span> - </span>add skill</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_REMOVE">D</b><span> - </span>remove skill</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_RESET">R</b><span> - </span>reset skills</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_CAP_ADD">H</b><span> - </span>add point</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_CAP_REMOVE">G</b><span> - </span>remove point</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_CLEAR">C</b><span> - </span>clear points</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div></div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_SKILL_MAX">M</b><span> - </span>maximize stats</div></td>
-                                                            <td><div></div></td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <div id="tabSandboxAttribute">
-                                                <div class="controlTable optionsHeader" style="margin: 0px 0 3px;"> All Controls <i id="resetSandboxAttributeControls" class="reset resetControls" title="Reset controls"></i>
-                                                </div>
-                                                <table class="controlTable" id="sandboxAttributeControlSettings">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_RELOAD">C</b><span> - </span>no reload</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_RECOIL">R</b><span> - </span>no recoil</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_ARENA_EDGE">O</b><span> - </span>arena edge</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_MINIMAP_TEAM">T</b><span> - </span>team minimap</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_MINIMAP_HIDE">M</b><span> - </span>minimap</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_LEADERBOARD">L</b><span> - </span>leaderboard</div></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_WALL">W</b><span> - </span>wall collision</div></td>
-                                                            <td><div><b data-key="KEY_SPECIAL_ATTRIBUTE_SCORE">K</b><span> - </span>score accept</div></td>
-                                                            <td><div></div></td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div id="tabAbout" class="shadowScroll" style="height: 88.5%;">
-                                    <div class="optionsHeader">Original Game</div>
-                                    <div class="moreLinks">
-                                        <a tabindex="-1" href="https://amorex.onrender.com">old amo</a><br/>
-                                        <a tabindex="-1" href="https://github.com/Notwz/khorrio">Original code</a>
-                                    </div>
-                                    <div class="optionsHeader">Original Game Sites</div>
-                                    <div class="moreLinks">
-                                        <a tabindex="-1" href="https://"></a>
-                                        <a tabindex="-1" href="https://"></a>
-                                        <a tabindex="-1" href="https://"></a>
-                                    </div>
-                                    <div class="optionsHeader">Resources</div>
-                                    <div class="moreLinks">
-                                        <span data-ccpa-link="1"></span>
-                                        <a tabindex="-1" href="https://"></a>
-                                        <a tabindex="-1" href="https://"></a>
-                                        <a tabindex="-1" href="//"></a>
-                                    </div>
-                                    <div class="optionsHeader">if you are reading this, amo is not affiliated with arras or diep don't even attempt it. this is just aps UI.</div>
-                                </div>
-                                <div id="tabAddons" class="shadowScroll" style="display: none; height: 88.5%;">
-                                    <div class="optionsHeader">There are no loaded addons.</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="startButtonHolder">
-    <button id="startButton" tabindex="2"><b><span class="playText">Play</span></b></button>
-    <div class="slider" id="startMenuSlidingTrigger">
-        <button type="button" id="optionsButtonVisual" class="optionsToggleBtn">
-            <svg class="gearIcon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            <span id="viewOptionText">Options</span>
-            <i class="arrow" id="optionArrow"style="display:none"></i>
-        </button>
-    </div>
-</div>
-                    </div>
-                    <div class="startMenuHolder changelogHolder">
-                        <div class="horizontalSelector" id="changelogTabs">
-                            <span style="display:none;"title="Updates, events, polls, and announcements" data-type="default">Bulletin&nbsp;Board</span>
-                            <span style="display:none;"title="All major updates" data-type="updates">Updates</span>
-                            <span style="display:none;"title="Every balance update, major or minor" data-type="balance">Balance</span>
-                            <span class="active" title="Every single update" data-type="changelog">Changelog</span>
-                        </div>
-                        <div id="patchNotes" class="shadowScroll default"/>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <script type="module" src="./client/app.js"></script>
-        <script type="module" src="./client/config.js"></script>
-        <script type="module" src="./client/gameDraw.js"></script>
-        <script type="module" src="./client/protocol.js"></script>
-        <script type="module" src="./client/global.js"></script>
-        <script type="module" src="./client/socketinit.js"></script>
-        <script type="module" src="./client/color.js"></script>
-        <script type="module" src="./client/serverSelectorHandler.js"></script>
-        <script type="module" src="./client/keybindsHandler.js"></script>
-        <script type="module" src="./client/modificador.js"></script>
-        <div id="account-modal">
-    <div id="logged-out-view">
-        <h3>Account</h3>
-        <input type="text" id="auth-user" placeholder="Username" maxlength="26" />
-        <input type="password" id="auth-pass" placeholder="Password" maxlength="64" />
-        <button id="login-submit" class="auth-action-btn">Log In</button>
-        <button id="register-submit" class="auth-action-btn" style="background: #b58efd; border-color: #4a1593;">Register</button>
-    </div>
-    <div id="logged-in-view" style="display:none; text-align: center;">
-        <h3>(WIP)Logged as: <span id="display-username" style="color: #b172ff;"></span>!</h3>
-        <p style="font-size: 28px; margin-bottom: 15px; font-weight: bolder;">(WIP) High Score: <span id="display-highscore">0</span></p>
-        <button id="logout-btn" class="auth-action-btn" style="background: #d56848; border-color: rgb(0 0 0 / 45%);">Log Out</button>
-    </div>
-    <button id="close-modal-btn" style="background:none; border:none; color:#fff; position:absolute; top:10px; right:15px; cursor:pointer; font-size:32px; font-weight: bold;">x</button>
-</div>
-<div id="tank-editor-panel">
-    <h2>Tank Editer</h2>
-    <button id="close-editor-btn" type="button">&times;</button>
-    <div class="tank-preview-wrapper">
-        <button id="tank-preview-toggle" type="button">Tank Preview</button>
-        <canvas id="tank-preview-canvas" width="300" height="240"></canvas>
-    </div>
-    <div class="editor-field-group">
-        <label for="edit-label">Label:</label>
-        <input type="text" id="edit-label" value="Custom Tank" />
-    </div>
-    <h3>Barrels</h3>
-    <div id="barrels-container"></div>
-    <button id="add-barrel-btn" type="button">Add Barrel</button>
-    <h3>Export</h3>
-    <textarea id="export-code-box" readonly></textarea>
-    <button id="apply-live-btn" type="button">Apply &amp; Test</button>
-</div>
-<button id="open-editor-trigger" type="button">Tank Editor</button></body>
-</html>
+<html><head>
+  <!-- AdinPlay Ads -->
+  <script>
+    var aiptag = aiptag || {};
+    aiptag.cmd = aiptag.cmd || [];
+    aiptag.cmd.display = aiptag.cmd.display || [];
+    aiptag.cmd.player = aiptag.cmd.player || [];
+    //CMP tool settings
+    aiptag.cmp = {
+      show: false
+    }
+    aiptag.cmd.player.push(function() {
+      aiptag.adplayer = new aipPlayer({
+        AD_WIDTH: 960,
+        AD_HEIGHT: 540,
+        AD_DISPLAY: 'default', //default, fullscreen, center, modal-center, fill
+        LOADING_TEXT: 'loading advertisement',
+        PREROLL_ELEM: function(){
+          return document.getElementById('videoad')
+        },
+        AIP_COMPLETE: function (evt)  {
+          console.log("Video Ad Completed: " + evt);
+        }
+      });
+    });
+  </script>
+  <script async src="//api.adinplay.com/libs/aiptag/pub/SCX/scenexe2.io/tag.min.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJYWHJ293S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DJYWHJ293S');
+  </script>
+  <meta charset="utf-8">
+  <title>scenexe2.io</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+  <style>#v3f1vj { opacity:0.08; background:rgba(187, 164, 150, 0.96); border:4.2px solid rgba(198, 202, 164, 0.97); position:absolute; top:116px; left:433px; }
+#v3g6dg { opacity:0.18; background:rgba(87, 46, 6, 0.00); border:2.9px solid rgba(206, 3, 146, 0.48); position:absolute; top:956px; left:216px; }
+#v3hatd { opacity:0.70; background:rgba(228, 34, 66, 0.89); border:1.5px solid rgba(7, 45, 66, 0.76); position:absolute; top:207px; left:432px; }
+#v3ifba { opacity:0.75; background:rgba(7, 116, 43, 0.90); border:3.7px solid rgba(231, 5, 7, 0.81); position:absolute; top:100px; left:559px; }
+#v3jjr7 { opacity:0.43; background:rgba(90, 161, 93, 0.76); border:0.8px solid rgba(88, 68, 177, 0.36); position:absolute; top:547px; left:656px; }
+#v3ko94 { opacity:0.29; background:rgba(180, 42, 175, 0.76); border:1.8px solid rgba(92, 66, 14, 0.77); position:absolute; top:517px; left:470px; }
+#v3lsp1 { opacity:0.17; background:rgba(102, 127, 34, 0.79); border:4.8px solid rgba(235, 186, 233, 0.09); position:absolute; top:734px; left:840px; }
+#v3mx6w { opacity:0.57; background:rgba(252, 199, 104, 0.05); border:4.9px solid rgba(223, 41, 54, 0.15); position:absolute; top:314px; left:66px; }
+#v3o3mt { opacity:0.19; background:rgba(112, 136, 147, 0.16); border:1.1px solid rgba(78, 188, 43, 0.18); position:absolute; top:307px; left:108px; }
+#v3p84q { opacity:0.27; background:rgba(138, 58, 108, 0.99); border:4.9px solid rgba(155, 183, 105, 0.37); position:absolute; top:270px; left:854px; }
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;900&amp;display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="https://cdn.glitch.global/29134419-8262-4621-b4dc-41149f958893/scenexe.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <meta property="description" content="scenexe.io but bad">
+  <meta property="og:description" content="scenexe.io but bad">
+  <meta property="og:title" content="scenexe2.io">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8917458525131511"
+    crossorigin="anonymous"></script>
+</head>
+
+<body style="visibility:hidden;opacity:0;overflow:hidden;">
+  <div style="visibility:hidden" hidden>
+    <div id="v3f1vj"></div>
+    <div id="v3g6dg"></div>
+    <div id="v3hatd"></div>
+    <div id="v3ifba"></div>
+    <div id="v3jjr7"></div>
+    <div id="v3ko94"></div>
+    <div id="v3lsp1"></div>
+    <div id="v3mx6w"></div>
+    <div id="v3o3mt"></div>
+    <div id="v3p84q"></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/msgpack-lite/0.1.26/msgpack.min.js" integrity="sha512-harMiusNxs02ryf3eqc3iQalz2RSd0z38vzOyuFwvQyW046h2m+/47WiDmPW9soh/p71WQMRSkhSynEww3/bOA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" integrity="sha512-g2TeAWw5GPnX7z0Kn8nFbYfeHcvAu/tx6d6mrLe/90mkCxO+RcptyYpksUz35EO337F83bZwcmUyHiHamspkfg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+  <script src="script.js"></script>
+  <script src="https://beta-scenexe2.glitch.me/scenexe2.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+  <script src="https://beta-scenexe2.glitch.me/screenshots2.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7a02939117904d13a1cb8ef2493ef16b","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ba040e5b688362',t:'MTc5NzU1MzM3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ba040e5b688362',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
