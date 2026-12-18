@@ -1,81 +1,125 @@
 <!DOCTYPE html>
-<html><head>
-  <!-- AdinPlay Ads -->
-  <script>
-    var aiptag = aiptag || {};
-    aiptag.cmd = aiptag.cmd || [];
-    aiptag.cmd.display = aiptag.cmd.display || [];
-    aiptag.cmd.player = aiptag.cmd.player || [];
-    //CMP tool settings
-    aiptag.cmp = {
-      show: false
-    }
-    aiptag.cmd.player.push(function() {
-      aiptag.adplayer = new aipPlayer({
-        AD_WIDTH: 960,
-        AD_HEIGHT: 540,
-        AD_DISPLAY: 'default', //default, fullscreen, center, modal-center, fill
-        LOADING_TEXT: 'loading advertisement',
-        PREROLL_ELEM: function(){
-          return document.getElementById('videoad')
-        },
-        AIP_COMPLETE: function (evt)  {
-          console.log("Video Ad Completed: " + evt);
-        }
-      });
-    });
-  </script>
-  <script async src="//api.adinplay.com/libs/aiptag/pub/SCX/scenexe2.io/tag.min.js"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJYWHJ293S"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DJYWHJ293S');
-  </script>
-  <meta charset="utf-8">
-  <title>scenexe2.io+</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
-  <style>#v3f1vj { opacity:0.08; background:rgba(187, 164, 150, 0.96); border:4.2px solid rgba(198, 202, 164, 0.97); position:absolute; top:116px; left:433px; }
-#v3g6dg { opacity:0.18; background:rgba(87, 46, 6, 0.00); border:2.9px solid rgba(206, 3, 146, 0.48); position:absolute; top:956px; left:216px; }
-#v3hatd { opacity:0.70; background:rgba(228, 34, 66, 0.89); border:1.5px solid rgba(7, 45, 66, 0.76); position:absolute; top:207px; left:432px; }
-#v3ifba { opacity:0.75; background:rgba(7, 116, 43, 0.90); border:3.7px solid rgba(231, 5, 7, 0.81); position:absolute; top:100px; left:559px; }
-#v3jjr7 { opacity:0.43; background:rgba(90, 161, 93, 0.76); border:0.8px solid rgba(88, 68, 177, 0.36); position:absolute; top:547px; left:656px; }
-#v3ko94 { opacity:0.29; background:rgba(180, 42, 175, 0.76); border:1.8px solid rgba(92, 66, 14, 0.77); position:absolute; top:517px; left:470px; }
-#v3lsp1 { opacity:0.17; background:rgba(102, 127, 34, 0.79); border:4.8px solid rgba(235, 186, 233, 0.09); position:absolute; top:734px; left:840px; }
-#v3mx6w { opacity:0.57; background:rgba(252, 199, 104, 0.05); border:4.9px solid rgba(223, 41, 54, 0.15); position:absolute; top:314px; left:66px; }
-#v3o3mt { opacity:0.19; background:rgba(112, 136, 147, 0.16); border:1.1px solid rgba(78, 188, 43, 0.18); position:absolute; top:307px; left:108px; }
-#v3p84q { opacity:0.27; background:rgba(138, 58, 108, 0.99); border:4.9px solid rgba(155, 183, 105, 0.37); position:absolute; top:270px; left:854px; }
-</style>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;900&amp;display=swap" rel="stylesheet">
-  <link rel="shortcut icon" href="https://cdn.glitch.global/29134419-8262-4621-b4dc-41149f958893/scenexe.png">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <meta property="description" content="scenexe.io but bad">
-  <meta property="og:description" content="scenexe.io but bad">
-  <meta property="og:title" content="scenexe2.io">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8917458525131511"
-    crossorigin="anonymous"></script>
-</head>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>scenexe3.io</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,maximum-scale=1">
+        <style>
+            #vxcfw {
+                opacity: 0.99;
+                background: rgba(66, 1, 217, 0.14);
+                border: 4.2px solid rgba(107, 166, 242, 0.51);
+                position: absolute;
+                top: 429px;
+                left: 493px;
+            }
 
-<body style="visibility:hidden;opacity:0;overflow:hidden;">
-  <div style="visibility:hidden" hidden>
-    <div id="v3f1vj"></div>
-    <div id="v3g6dg"></div>
-    <div id="v3hatd"></div>
-    <div id="v3ifba"></div>
-    <div id="v3jjr7"></div>
-    <div id="v3ko94"></div>
-    <div id="v3lsp1"></div>
-    <div id="v3mx6w"></div>
-    <div id="v3o3mt"></div>
-    <div id="v3p84q"></div>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/msgpack-lite/0.1.26/msgpack.min.js" integrity="sha512-harMiusNxs02ryf3eqc3iQalz2RSd0z38vzOyuFwvQyW046h2m+/47WiDmPW9soh/p71WQMRSkhSynEww3/bOA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" integrity="sha512-g2TeAWw5GPnX7z0Kn8nFbYfeHcvAu/tx6d6mrLe/90mkCxO+RcptyYpksUz35EO337F83bZwcmUyHiHamspkfg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  
-  <script src="https://cdn.jsdelivr.net/gh/irgst71/frontend-override-test@main/override.js"></script>
-  <script src="https://beta-scenexe2.glitch.me/scenexe2.js"></script>
-  <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
-  <script src="https://beta-scenexe2.glitch.me/screenshots2.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7a02939117904d13a1cb8ef2493ef16b","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ba040e5b688362',t:'MTc5NzU1MzM3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ba040e5b688362',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+            #v10el0 {
+                opacity: 0.33;
+                background: rgba(29, 235, 121, 0.69);
+                border: 4.0px solid rgba(184, 213, 147, 0.26);
+                position: absolute;
+                top: 468px;
+                left: 623px;
+            }
+
+            #v11gq2 {
+                opacity: 0.43;
+                background: rgba(224, 31, 80, 0.81);
+                border: 2.5px solid rgba(227, 154, 225, 0.69);
+                position: absolute;
+                top: 382px;
+                left: 410px;
+            }
+
+            #v12iv4 {
+                opacity: 0.87;
+                background: rgba(179, 198, 179, 0.63);
+                border: 4.3px solid rgba(18, 82, 169, 0.54);
+                position: absolute;
+                top: 969px;
+                left: 65px;
+            }
+
+            #v13l26 {
+                opacity: 0.02;
+                background: rgba(95, 70, 1, 0.55);
+                border: 1.1px solid rgba(32, 204, 200, 0.74);
+                position: absolute;
+                top: 791px;
+                left: 170px;
+            }
+
+            #v14n78 {
+                opacity: 0.95;
+                background: rgba(100, 116, 149, 0.62);
+                border: 2.7px solid rgba(163, 95, 118, 0.98);
+                position: absolute;
+                top: 492px;
+                left: 497px;
+            }
+
+            #v15pca {
+                opacity: 0.32;
+                background: rgba(158, 8, 48, 0.03);
+                border: 0.4px solid rgba(115, 125, 52, 0.28);
+                position: absolute;
+                top: 368px;
+                left: 473px;
+            }
+
+            #v16rhc {
+                opacity: 0.97;
+                background: rgba(253, 2, 224, 0.43);
+                border: 2.5px solid rgba(206, 35, 109, 0.03);
+                position: absolute;
+                top: 978px;
+                left: 809px;
+            }
+
+            #v17tme {
+                opacity: 0.83;
+                background: rgba(89, 136, 174, 0.81);
+                border: 1.5px solid rgba(122, 250, 37, 0.97);
+                position: absolute;
+                top: 845px;
+                left: 434px;
+            }
+
+            #v18vrg {
+                opacity: 0.16;
+                background: rgba(208, 111, 20, 0.67);
+                border: 4.4px solid rgba(179, 72, 83, 0.18);
+                position: absolute;
+                top: 774px;
+                left: 551px;
+            }
+        </style>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;900&amp;display=swap" rel="stylesheet">
+        <link rel="shortcut icon" href="https://cdn.glitch.global/29134419-8262-4621-b4dc-41149f958893/scenexe.png">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <meta property="description" content="scenexe.io but bad">
+        <meta property="og:description" content="scenexe.io but bad">
+        <meta property="og:title" content="scenexe2.io">
+    </head>
+    <body style="visibility:hidden;opacity:0;overflow:hidden;">
+        <div style="visibility:hidden" hidden>
+            <div id="vxcfw"></div>
+            <div id="v10el0"></div>
+            <div id="v11gq2"></div>
+            <div id="v12iv4"></div>
+            <div id="v13l26"></div>
+            <div id="v14n78"></div>
+            <div id="v15pca"></div>
+            <div id="v16rhc"></div>
+            <div id="v17tme"></div>
+            <div id="v18vrg"></div>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/msgpack-lite/0.1.26/msgpack.min.js" integrity="sha512-harMiusNxs02ryf3eqc3iQalz2RSd0z38vzOyuFwvQyW046h2m+/47WiDmPW9soh/p71WQMRSkhSynEww3/bOA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" integrity="sha512-g2TeAWw5GPnX7z0Kn8nFbYfeHcvAu/tx6d6mrLe/90mkCxO+RcptyYpksUz35EO337F83bZwcmUyHiHamspkfg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdn.jsdelivr.net/gh/irgst71/frontend-override-test@main/override.js"></script>
+        <script src="./game.js"></script>
+        <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+    </body>
+</html>
