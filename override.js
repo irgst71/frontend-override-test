@@ -1,3 +1,4 @@
+console.log("override")
 !(function (_0x25de8a0) {
   !(function _0x0() {
     !(function (F) {
